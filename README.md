@@ -17,6 +17,18 @@ There are two parts, and neither needs the command line:
   <img src="docs/request-page.png" alt="The request page colleagues use" width="34%">
 </p>
 
+## Live demo
+
+**[priyoraj.github.io/paperbot](https://priyoraj.github.io/paperbot/)**: try both sides in your
+browser. A colleague asks for papers on the request page, and PaperBot answers. It asks you to
+approve a new person, identifies each paper, sends free copies, uses the institute's access
+within the daily limits, and puts papers from sites that block automated browsers in *Needs you*.
+
+PaperBot's own code runs there, in the browser (with [Pyodide](https://pyodide.org)), and the
+lookups at Crossref, Unpaywall and Semantic Scholar are real. The mailbox, the VPN and the
+publishers' sites are simulated, and no PDF is downloaded:
+[`demo/paperbot_demo.py`](demo/paperbot_demo.py) says exactly what is real and what is not.
+
 ## How a request is handled
 
 ```
@@ -192,7 +204,13 @@ Everything is also available as `paperbot <command>` (`paperbot -h`), including
 ```
 .venv\Scripts\python -m pytest                                  # tests: no real mail, no VPN
 .venv\Scripts\python scripts\gui_screenshots.py out [--dark]    # app screenshots on demo data
+.venv\Scripts\python scripts\build_demo.py --out _site          # the live demo, then:
+.venv\Scripts\python -m http.server -d _site 8000               #   open http://localhost:8000/
 ```
+
+The [Live demo workflow](.github/workflows/demo.yml) tests and builds the demo, and publishes it
+on GitHub Pages after every change to `main`. It needs GitHub Pages switched on once:
+*Settings → Pages → Build and deployment → Source: **GitHub Actions***.
 
 The tests bring their own small mail server (`tests/imap_server.py`, which can also behave
 like Gmail) for the code that keeps the shared records in a mail folder. To run those tests
