@@ -1,0 +1,56 @@
+# Tests and builds PaperBot's live demo (scripts/build_demo.py), and publishes it on GitHub
+# Pages at https://priyoraj.github.io/paperbot/.
+# One-time set-up: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Pull requests only test and build the demo, to check that it still works.
+name: Live demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "paperbot/**"
+      - "demo/**"
+      - "scripts/build_demo.py"
+      - "tests/test_demo.py"
+      - ".github/workflows/demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the demo
+        run: |
+          python -m pip install --disable-pip-version-check requests tomlkit pytest
+          python -m pytest -q tests/test_demo.py
+      - name: Build the demo
+        run: python scripts/build_demo.py --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
