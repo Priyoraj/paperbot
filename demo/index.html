@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperBot live demo</title>
+<meta name="description" content="Try PaperBot in your browser: a colleague asks for papers on the request page, and PaperBot finds them and answers. PaperBot's own code runs here, with the mailbox and the VPN simulated.">
+<link rel="icon" href="paperbot.png">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="paperbot.png" alt="" width="56" height="56">
+  <div>
+    <h1>PaperBot <span>live demo</span></h1>
+    <p>PaperBot answers colleagues' requests for research papers by email. Try both sides:
+      a colleague asks for papers, and PaperBot answers.</p>
+  </div>
+  <a class="source" href="https://github.com/Priyoraj/paperbot">Source code</a>
+</header>
+
+<p id="boot" class="boot" role="status">Starting Python in your browser… (up to 14 MB the first time; your browser keeps a copy)</p>
+
+<main class="sides">
+  <section class="side" aria-labelledby="h-colleague">
+    <h2 id="h-colleague"><span class="step" aria-hidden="true">1</span> A colleague asks for papers</h2>
+    <p class="explain">This is PaperBot's request page, as colleagues get it. Paste DOIs, arXiv ids,
+      links or titles, or <button type="button" class="linklike" id="examples">use the example papers</button>.</p>
+    <div class="who">
+      <label>Colleague's name <input id="from-name" value="Asha Rao" autocomplete="off"></label>
+      <label>Their email address <input id="from-email" type="email" value="asha@university.example" autocomplete="off"></label>
+    </div>
+    <iframe id="request" src="request.html" title="PaperBot's request page"></iframe>
+    <section class="panel">
+      <h3><span id="colleague-name">Asha Rao</span>'s inbox</h3>
+      <div id="colleague-mail" class="mails"><p class="empty">PaperBot's replies arrive here.</p></div>
+    </section>
+  </section>
+
+  <section class="side" aria-labelledby="h-bot">
+    <h2 id="h-bot"><span class="step" aria-hidden="true">2</span> PaperBot answers <span class="sub">on Priya's PC, simulated</span></h2>
+    <p class="explain">The app checks the mailbox every 10 minutes; here it checks as soon as a request arrives.</p>
+    <div class="toolbar">
+      <button type="button" id="check">Check mail now</button>
+      <button type="button" id="reset" class="quiet">Start over</button>
+      <span id="busy" role="status" aria-live="polite"></span>
+    </div>
+    <div id="approvals"></div>
+    <div id="needs"></div>
+    <section class="panel">
+      <h3>Requests</h3>
+      <div id="requests"><p class="empty">No requests yet.</p></div>
+    </section>
+    <section class="panel">
+      <h3>Today's safety limits</h3>
+      <div id="limits"></div>
+    </section>
+    <section class="panel">
+      <h3>What PaperBot did</h3>
+      <ol id="events" class="events"></ol>
+    </section>
+    <section class="panel">
+      <h3>Priya's inbox <span class="sub">PaperBot's emails to its owner</span></h3>
+      <div id="owner-mail" class="mails"><p class="empty">Nothing yet.</p></div>
+    </section>
+  </section>
+</main>
+
+<footer class="about">
+  <h2>What is real here</h2>
+  <ul>
+    <li><b>Real:</b> PaperBot's own code, running in your browser. That covers reading the request,
+      approving new people, identifying each paper (Crossref, Semantic Scholar), finding free copies
+      (Unpaywall, Semantic Scholar, arXiv), the daily safety limits, and every email it writes.</li>
+    <li><b>Simulated:</b> the mailbox, the institute VPN and the publishers' sites. Papers at IEEE
+      Xplore, ScienceDirect, Taylor &amp; Francis and Oxford Academic go to <i>Needs you</i>, as in
+      real use, because those sites block automated browsers. Other publishers count as
+      downloadable through the institute's access.</li>
+    <li><b>Not done:</b> no PDF is downloaded or sent. A stand-in file takes its place, and the demo
+      links to the free copy that PaperBot found.</li>
+  </ul>
+  <p>The real PaperBot is a Windows app that works with your Gmail mailbox and your institute's VPN:
+    <a href="https://github.com/Priyoraj/paperbot#install-windows-1011">how to install it</a>.</p>
+</footer>
+</body>
+</html>
